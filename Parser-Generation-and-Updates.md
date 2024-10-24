@@ -53,3 +53,10 @@ export var createParser;
 r = await this.performAction.apply
 ```
 
+**5- Modify the createParser function:**
+* Change the line around 2463 to be:
+
+```javascript
+createParser = function (yy)
+```
+
