@@ -60,3 +60,13 @@ r = await this.performAction.apply
 createParser = function (yy)
 ```
 
+**6- Initialize ErrorManager variables:**
+* Add ErrorManager lines right after lexer declaration:
+
+```javascript
+// right after this line
+var lexer = Object.create(this.lexer);
+// add these two lines
+ErrorManager.lexer = lexer;
+ErrorManager.input = input;
+```
