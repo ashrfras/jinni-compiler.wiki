@@ -102,10 +102,10 @@ export let jlexer = (function(){
 
 **2- Remove unecessary module code:**
 
-Fine this line at around 719:
+Find this line at around 719:
 
 ```javascript
 if (typeof require !== 'undefined' && typeof exports !== 'undefined') {
 ```
 
-And remove everything starting that line up to the end of the file (16 lines).
+And remove everything starting that line down to the end of the file (16 lines).
