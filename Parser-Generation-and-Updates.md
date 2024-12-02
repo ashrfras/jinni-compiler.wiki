@@ -12,6 +12,14 @@ jison grammar.jison -o jparser.mjs
 
 This command will create the jparser.mjs file from the specified grammar.jison file.
 
+## Modify the lexer
+
+If you modified the lexing part (adding or removing tokens), you need to mirror those updates to lexonly.json file, then generate:
+
+```bash
+jison lexonly.jison -o jlexer.mjs
+```
+
 ## Updates to jparser.mjs
 
 After the jparser.mjs file is generated, make the following updates:
@@ -54,7 +62,13 @@ r = await this.performAction.apply
 ```
 
 **5- Modify the createParser function:**
-* Change the line around 2463 to be:
+* Find the line around 2543:
+
+```javascript
+function createParser (yy) {
+```
+
+* And change it to:
 
 ```javascript
 createParser = function (yy)
@@ -70,3 +84,28 @@ var lexer = Object.create(this.lexer);
 ErrorManager.lexer = lexer;
 ErrorManager.input = input;
 ```
+
+## Updates to jlexer.mjs
+
+**1- Export the lexer:**
+
+Find this line at around line number 74:
+
+```javascript
+var jlexer = (function(){
+```
+
+And change it to:
+```javascript
+export let jlexer = (function(){
+```
+
+**2- Remove unecessary module code:**
+
+Fine this line at around 719:
+
+```javascript
+if (typeof require !== 'undefined' && typeof exports !== 'undefined') {
+```
+
+And remove everything starting that line up to the end of the file (16 lines).
