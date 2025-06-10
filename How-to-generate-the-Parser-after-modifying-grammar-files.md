@@ -1,5 +1,3 @@
-# Parser Generation and Updates
-
 This document outlines the steps to generate a parser from `grammar.json` and the necessary updates to the generated parser file.
 
 ## Generating the Parser
